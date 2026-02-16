@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Journey Framework | Votre feuille de route de marque</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --accent: #2E5A4C;
+    --accent-light: #EDF2F0;
+    --accent-hover: #3D7A66;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --border: #E0DDD6;
+    --warn: #C17817;
+    --warn-bg: #FFF8EE;
+    --good: #2E7D32;
+    --good-bg: #E8F5E9;
+    --weak: #B71C1C;
+    --weak-bg: #FFEBEE;
+    --font-d: 'DM Serif Display', Georgia, serif;
+    --font-b: 'DM Sans', -apple-system, sans-serif;
+    --radius: 12px;
+    --shadow: 0 2px 20px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font-b);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: fadeUp .7s ease;
+  }
+
+  .header .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: var(--font-d);
+    font-size: clamp(28px, 5vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+
+  .header p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* STEPPER */
+  .stepper {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 40px;
+    animation: fadeUp .7s ease .1s both;
+  }
+
+  .step-dot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 100px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    transition: all .3s ease;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .step-dot .num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--muted);
+    transition: all .3s ease;
+  }
+
+  .step-dot.active {
+    border-color: var(--accent);
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+
+  .step-dot.active .num {
+    background: var(--accent);
+    color: white;
+  }
+
+  .step-dot.done {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .step-dot.done .num {
+    background: var(--accent);
+    color: white;
+  }
+
+  .step-dot.done .num::after { content: "\2713"; }
+
+  .step-label { display: none; }
+
+  @media (min-width: 600px) {
+    .step-label { display: inline; }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 40px 36px;
+    animation: fadeUp .5s ease;
+    margin-bottom: 24px;
+  }
+
+  .card-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  .card h2 {
+    font-family: var(--font-d);
+    font-size: clamp(22px, 3.5vw, 28px);
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .card-subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* EXAMPLE BLOCK */
+  .example-block {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+
+  .example-block .example-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .example-block p {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.55;
+    font-style: italic;
+  }
+
+  /* FORM FIELDS */
+  .field-group {
+    margin-bottom: 24px;
+  }
+
+  .field-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .field-group label .q-num {
+    color: var(--accent);
+    margin-right: 4px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 14px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--font-b);
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.55;
+    resize: vertical;
+    transition: border-color .25s ease, box-shadow .25s ease;
+    background: var(--bg);
+  }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(46,90,76,0.1);
+    background: white;
+  }
+
+  textarea::placeholder {
+    color: #B0ADA6;
+    font-style: italic;
+  }
+
+  /* SPECIFICITY METER */
+  .meter-wrap {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .meter-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width .4s ease, background .4s ease;
+    width: 0%;
+  }
+
+  .meter-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    transition: color .3s ease;
+  }
+
+  .check-item.passed { color: var(--good); }
+  .check-item.passed .check-icon { color: var(--good); }
+
+  .check-icon {
+    font-size: 14px;
+    width: 18px;
+    text-align: center;
+  }
+
+  /* NAV */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .btn {
+    font-family: var(--font-b);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all .25s ease;
+    border: none;
+  }
+
+  .btn-back {
+    background: transparent;
+    color: var(--muted);
+    padding: 12px 16px;
+  }
+
+  .btn-back:hover { color: var(--text); }
+
+  .btn-next {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-next:hover {
+    background: var(--accent-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(46,90,76,0.25);
+  }
+
+  /* RESULT */
+  .result-section { animation: fadeUp .6s ease; }
+
+  .synthesis-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    padding: 40px 36px;
+    margin-bottom: 24px;
+  }
+
+  .synthesis-card h2 {
+    font-family: var(--font-d);
+    font-size: clamp(22px, 4vw, 30px);
+    margin-bottom: 8px;
+  }
+
+  .synthesis-card .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .answer-review {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .answer-review:last-of-type { border-bottom: none; }
+
+  .answer-review .review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .answer-review .review-q {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .score-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+
+  .score-high { background: var(--good-bg); color: var(--good); }
+  .score-mid { background: var(--warn-bg); color: var(--warn); }
+  .score-low { background: var(--weak-bg); color: var(--weak); }
+
+  .answer-review h3 {
+    font-family: var(--font-d);
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .answer-review .answer-text {
+    font-size: 15px;
+    color: var(--text);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    background: var(--bg);
+    padding: 12px 16px;
+    border-radius: 8px;
+  }
+
+  /* OVERALL SCORE */
+  .overall-score {
+    text-align: center;
+    padding: 32px;
+    background: var(--accent-light);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .score-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border: 4px solid var(--accent);
+    background: white;
+  }
+
+  .score-circle .score-num {
+    font-family: var(--font-d);
+    font-size: 32px;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .score-circle .score-of {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .overall-score h3 {
+    font-family: var(--font-d);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .overall-score p {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+  }
+
+  .action-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-outline {
+    font-family: var(--font-b);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid var(--accent);
+    background: white;
+    color: var(--accent);
+    transition: all .25s ease;
+  }
+
+  .btn-outline:hover {
+    background: var(--accent);
+    color: white;
+  }
+
+  .hidden { display: none !important; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .container { padding: 24px 16px 60px; }
+    .card { padding: 28px 20px; }
+    .synthesis-card { padding: 28px 20px; }
+  }
+
+  .credit {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* PRINT STYLES */
+  @media print {
+    body { background: white; }
+    .container { max-width: 100%; padding: 20px; }
+    .header .tag, .stepper, .nav-row, .action-btns, .credit { display: none; }
+    .card, .synthesis-card, .overall-score { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="tag">Chapitre 1 - Workbook interactif</div>
+    <h1>Brand Journey Framework</h1>
+    <p>Quatre questions pour tracer votre feuille de route. Partez de votre objectif final et remontez jusqu'a aujourd'hui.</p>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper">
+    <div class="step-dot active" onclick="goToStep(0)"><span class="num">1</span><span class="step-label">Objectif</span></div>
+    <div class="step-dot" onclick="goToStep(1)"><span class="num">2</span><span class="step-label">Reputation</span></div>
+    <div class="step-dot" onclick="goToStep(2)"><span class="num">3</span><span class="step-label">Actions</span></div>
+    <div class="step-dot" onclick="goToStep(3)"><span class="num">4</span><span class="step-label">Apprentissages</span></div>
+  </div>
+
+  <!-- STEPS -->
+  <div id="stepsArea"></div>
+
+  <!-- RESULT -->
+  <div id="resultArea" class="hidden"></div>
+
+  <div class="credit">
+    Extrait du livre <em>Personal Branding</em> de Benjamin Chaminade
+  </div>
+</div>
+
+<script>
+const steps = [
+  {
+    num: "Question 1",
+    title: "Quel est votre resultat desire ?",
+    subtitle: "Soyez le plus precis possible. Un objectif vague produit une strategie vague.",
+    example: {
+      label: "Exemples de resultats desires precis",
+      text: "\"Generer 500 000 euros de CA annuel avec mon cabinet de conseil en strategie digitale d'ici 3 ans.\" \"Obtenir un poste de directeur marketing dans une entreprise du CAC 40 dans les 18 mois.\" \"Lancer ma marque de cosmetiques bio et atteindre 10 000 clients en 2 ans.\""
+    },
+    fields: [
+      { id: "q1a", label: "Qu'est-ce que je veux accomplir concretement dans les 1 a 3 prochaines annees ?", placeholder: "Decrivez votre objectif avec un chiffre, un delai et un contexte..." },
+      { id: "q1b", label: "Quel niveau de revenu, quelle position, quel impact ?", placeholder: "Montant, titre, nombre de clients, taille d'audience..." },
+      { id: "q1c", label: "Comment saurai-je que j'ai reussi ?", placeholder: "Quel est l'indicateur concret qui prouvera que vous avez atteint votre objectif ?" }
+    ],
+    checks: [
+      { test: (vals) => vals.some(v => /\d/.test(v)), label: "Contient un chiffre ou un montant" },
+      { test: (vals) => vals.some(v => /(mois|an|semaine|trimestre|2025|2026|2027|2028)/i.test(v)), label: "Contient un delai ou une date" },
+      { test: (vals) => vals[0].length > 40, label: "Suffisamment detaille (plus de 40 caracteres)" }
+    ]
+  },
+  {
+    num: "Question 2",
+    title: "Pourquoi devez-vous etre reconnu ?",
+    subtitle: "La reputation necessaire decoule directement du resultat desire. Elle est le pont entre votre objectif et votre positionnement.",
+    example: {
+      label: "Exemple : Jonathan Anguelov (Aircall)",
+      text: "Son resultat desire : inspirer la nouvelle generation d'entrepreneurs francais. Sa reputation necessaire : etre reconnu comme quelqu'un qui a surmonte l'adversite et qui a prouve qu'on peut reussir en partant de rien."
+    },
+    fields: [
+      { id: "q2a", label: "Pour atteindre ce resultat, pour quoi dois-je etre connu ?", placeholder: "Quelle expertise, quelle posture, quelle specialite ?" },
+      { id: "q2b", label: "Quels mots les gens devraient-ils utiliser pour me decrire ?", placeholder: "3 a 5 mots ou expressions qui resument la reputation que vous visez..." },
+      { id: "q2c", label: "Quelle expertise ou qualite doit etre associee a mon nom ?", placeholder: "La premiere chose qui doit venir a l'esprit quand on pense a vous..." }
+    ],
+    checks: [
+      { test: (vals) => vals[1].length > 10, label: "Mots-cles de reputation identifies" },
+      { test: (vals) => vals[0].length > 30, label: "Reputation necessaire definie clairement" },
+      { test: (vals) => vals[2].length > 15, label: "Expertise cle formulee" }
+    ]
+  },
+  {
+    num: "Question 3",
+    title: "Que devez-vous faire ?",
+    subtitle: "Le contenu public n'est qu'une option parmi d'autres. Quelles actions concretres allez-vous mener pour construire cette reputation ?",
+    example: {
+      label: "Exemple : Caroline Mignaux (Marketing Square)",
+      text: "Pour etre reconnue comme experte en growth et Personal Branding, elle n'a pas juste parle de marketing. Elle a cree un podcast avec plus de 1,7 million d'ecoutes. Elle a aide des dizaines d'experts a devenir leaders d'opinion. Chaque action renforce sa reputation."
+    },
+    fields: [
+      { id: "q3a", label: "Quelles actions concretes dois-je entreprendre pour construire cette reputation ?", placeholder: "Lister 3 a 5 actions : articles, conferences, podcast, certifications, portfolio..." },
+      { id: "q3b", label: "Est-ce que creer du contenu public fait partie de ces actions ? Si oui, quel type ?", placeholder: "Articles LinkedIn, videos YouTube, newsletter, podcast, ou autre chose ?" },
+      { id: "q3c", label: "Y a-t-il d'autres moyens plus efficaces d'atteindre mes objectifs ?", placeholder: "Networking, publications specialisees, bouche-a-oreille, conferences, interventions ciblees..." }
+    ],
+    checks: [
+      { test: (vals) => vals[0].split(/[,\n;]/).filter(s => s.trim().length > 3).length >= 2, label: "Au moins 2 actions concretes listees" },
+      { test: (vals) => vals[1].length > 15, label: "Reflexion sur le contenu formulee" },
+      { test: (vals) => vals[2].length > 10, label: "Alternatives au contenu explorees" }
+    ]
+  },
+  {
+    num: "Question 4",
+    title: "Qu'avez-vous besoin d'apprendre ?",
+    subtitle: "Si vous voulez etre reconnu comme expert mais qu'il vous manque des competences cles, creer du contenu est premature. Identifiez les ecarts.",
+    example: {
+      label: "Le piege a eviter",
+      text: "Si vous voulez etre reconnu comme expert en IA appliquee au marketing mais que vous n'avez jamais code une ligne et ne comprenez pas les fondamentaux du Machine Learning, creer du contenu maintenant serait dangereux pour votre credibilite actuelle et future."
+    },
+    fields: [
+      { id: "q4a", label: "Qu'ai-je besoin d'apprendre pour pouvoir entreprendre ces actions ?", placeholder: "Competences techniques, soft skills, connaissances sectorielles..." },
+      { id: "q4b", label: "Quelles competences me manquent actuellement ?", placeholder: "Soyez honnete : qu'est-ce qui vous empeche de commencer demain ?" },
+      { id: "q4c", label: "Combien de temps me faudra-t-il pour acquerir ces competences ?", placeholder: "Estimez en semaines ou mois. Si la reponse est 'rien', verifiez que vous etes honnete avec vous-meme." }
+    ],
+    checks: [
+      { test: (vals) => vals[0].length > 20, label: "Apprentissages necessaires identifies" },
+      { test: (vals) => vals[1].length > 15, label: "Lacunes actuelles reconnues" },
+      { test: (vals) => vals[2].length > 5, label: "Delai d'apprentissage estime" }
+    ]
+  }
+];
+
+let currentStep = 0;
+let formData = {};
+
+// Init all fields
+steps.forEach(s => s.fields.forEach(f => { formData[f.id] = ""; }));
+
+function renderStep() {
+  const s = steps[currentStep];
+
+  // Update stepper
+  document.querySelectorAll(".step-dot").forEach((dot, i) => {
+    dot.classList.remove("active", "done");
+    if (i === currentStep) dot.classList.add("active");
+    else if (i < currentStep && isStepFilled(i)) dot.classList.add("done");
+  });
+
+  const vals = s.fields.map(f => formData[f.id]);
+  const passedChecks = s.checks.filter(c => c.test(vals)).length;
+  const totalChecks = s.checks.length;
+  const specificity = Math.round((passedChecks / totalChecks) * 100);
+
+  let meterColor, meterLabel;
+  if (specificity >= 80) { meterColor = var_good; meterLabel = "Tres precis"; }
+  else if (specificity >= 40) { meterColor = var_warn; meterLabel = "A affiner"; }
+  else { meterColor = "#B0ADA6"; meterLabel = "Trop vague"; }
+
+  let html = `<div class="card" key="${currentStep}">
+    <div class="card-num">${s.num}</div>
+    <h2>${s.title}</h2>
+    <p class="card-subtitle">${s.subtitle}</p>
+
+    <div class="example-block">
+      <div class="example-label">${s.example.label}</div>
+      <p>${s.example.text}</p>
+    </div>`;
+
+  s.fields.forEach((f, fi) => {
+    html += `<div class="field-group">
+      <label><span class="q-num">${fi + 1}.</span> ${f.label}</label>
+      <textarea id="${f.id}" placeholder="${f.placeholder}" oninput="onInput('${f.id}', this.value)">${formData[f.id]}</textarea>
+    </div>`;
+  });
+
+  // Specificity meter
+  html += `<div class="meter-wrap">
+    <div class="meter-track">
+      <div class="meter-fill" style="width:${specificity}%;background:${meterColor}"></div>
+    </div>
+    <div class="meter-label" style="color:${meterColor}">${meterLabel}</div>
+  </div>`;
+
+  // Checklist
+  html += `<div class="checklist">`;
+  s.checks.forEach(c => {
+    const passed = c.test(vals);
+    html += `<div class="check-item ${passed ? 'passed' : ''}">
+      <span class="check-icon">${passed ? '\u2713' : '\u25CB'}</span>
+      <span>${c.label}</span>
+    </div>`;
+  });
+  html += `</div>`;
+
+  // Nav
+  const isLast = currentStep === steps.length - 1;
+  html += `<div class="nav-row">
+    <button class="btn btn-back ${currentStep === 0 ? 'hidden' : ''}" onclick="prevStep()">\u2190 Precedente</button>
+    <button class="btn btn-next" onclick="nextStep()">${isLast ? 'Voir ma synthese' : 'Suivante \u2192'}</button>
+  </div>`;
+
+  html += `</div>`;
+
+  document.getElementById("stepsArea").innerHTML = html;
+  document.getElementById("resultArea").classList.add("hidden");
+  document.getElementById("stepsArea").classList.remove("hidden");
+  document.getElementById("stepper").classList.remove("hidden");
+}
+
+const var_good = "#2E7D32";
+const var_warn = "#C17817";
+
+function onInput(id, value) {
+  formData[id] = value;
+  // Re-evaluate checks without full re-render to avoid cursor jump
+  const s = steps[currentStep];
+  const vals = s.fields.map(f => formData[f.id]);
+  const passedChecks = s.checks.filter(c => c.test(vals)).length;
+  const totalChecks = s.checks.length;
+  const specificity = Math.round((passedChecks / totalChecks) * 100);
+
+  let meterColor, meterLabel;
+  if (specificity >= 80) { meterColor = var_good; meterLabel = "Tres precis"; }
+  else if (specificity >= 40) { meterColor = var_warn; meterLabel = "A affiner"; }
+  else { meterColor = "#B0ADA6"; meterLabel = "Trop vague"; }
+
+  const fill = document.querySelector(".meter-fill");
+  const label = document.querySelector(".meter-label");
+  if (fill) { fill.style.width = specificity + "%"; fill.style.background = meterColor; }
+  if (label) { label.textContent = meterLabel; label.style.color = meterColor; }
+
+  const items = document.querySelectorAll(".check-item");
+  s.checks.forEach((c, i) => {
+    const passed = c.test(vals);
+    if (items[i]) {
+      items[i].classList.toggle("passed", passed);
+      items[i].querySelector(".check-icon").textContent = passed ? "\u2713" : "\u25CB";
+    }
+  });
+}
+
+function isStepFilled(stepIndex) {
+  return steps[stepIndex].fields.some(f => formData[f.id].trim().length > 0);
+}
+
+function goToStep(i) {
+  currentStep = i;
+  renderStep();
+}
+
+function prevStep() {
+  if (currentStep > 0) { currentStep--; renderStep(); }
+}
+
+function nextStep() {
+  if (currentStep < steps.length - 1) { currentStep++; renderStep(); }
+  else { showResult(); }
+}
+
+function showResult() {
+  document.getElementById("stepsArea").classList.add("hidden");
+  document.getElementById("stepper").classList.add("hidden");
+  document.getElementById("resultArea").classList.remove("hidden");
+
+  // Score each step
+  let totalPassed = 0;
+  let totalChecks = 0;
+  const stepScores = steps.map(s => {
+    const vals = s.fields.map(f => formData[f.id]);
+    const passed = s.checks.filter(c => c.test(vals)).length;
+    totalPassed += passed;
+    totalChecks += s.checks.length;
+    return { passed, total: s.checks.length, pct: Math.round((passed / s.checks.length) * 100) };
+  });
+
+  const overallPct = Math.round((totalPassed / totalChecks) * 100);
+
+  let verdict, verdictDesc;
+  if (overallPct >= 80) {
+    verdict = "Votre feuille de route est solide";
+    verdictDesc = "Vos objectifs sont clairs, votre reputation cible est definie, vos actions sont identifiees et vous savez ce qu'il vous reste a apprendre. Vous pouvez passer a la question decisive : est-ce que creer du contenu accelere votre capacite a atteindre ce resultat ?";
+  } else if (overallPct >= 50) {
+    verdict = "Votre feuille de route prend forme";
+    verdictDesc = "Certaines fondations sont posees mais d'autres meritent d'etre approfondies. Reprenez les etapes marquees 'A affiner' et ajoutez des details concrets : chiffres, delais, actions specifiques. La precision de votre feuille de route determinera la precision de votre strategie.";
+  } else {
+    verdict = "Votre feuille de route a besoin de travail";
+    verdictDesc = "C'est normal si vous debutez. Prenez le temps de repondre a chaque question avec le maximum de precision. Comme Tom Peters le rappelle : l'excellence d'abord. Definir clairement ou vous allez est la premiere forme d'excellence.";
+  }
+
+  const stepTitles = ["Resultat desire", "Reputation necessaire", "Actions requises", "Apprentissages"];
+
+  let reviewsHtml = "";
+  steps.forEach((s, si) => {
+    const sc = stepScores[si];
+    let badgeClass, badgeText;
+    if (sc.pct >= 80) { badgeClass = "score-high"; badgeText = "Precis"; }
+    else if (sc.pct >= 40) { badgeClass = "score-mid"; badgeText = "A affiner"; }
+    else { badgeClass = "score-low"; badgeText = "Trop vague"; }
+
+    let answersHtml = "";
+    s.fields.forEach(f => {
+      const val = formData[f.id].trim();
+      if (val) {
+        answersHtml += `<div class="answer-text">${val}</div>`;
+      }
+    });
+
+    if (!answersHtml) answersHtml = `<div class="answer-text" style="color:var(--muted);font-style:italic">Aucune reponse</div>`;
+
+    reviewsHtml += `<div class="answer-review">
+      <div class="review-header">
+        <span class="review-q">${s.num}</span>
+        <span class="score-badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <h3>${stepTitles[si]}</h3>
+      ${answersHtml}
+    </div>`;
+  });
+
+  document.getElementById("resultArea").innerHTML = `
+    <div class="result-section">
+      <div class="overall-score">
+        <div class="score-circle">
+          <span class="score-num">${totalPassed}</span>
+          <span class="score-of">sur ${totalChecks}</span>
+        </div>
+        <h3>${verdict}</h3>
+        <p>${verdictDesc}</p>
+        <div class="action-btns">
+          <button class="btn-outline" onclick="printResult()">Imprimer / PDF</button>
+          <button class="btn-outline" onclick="copyResult()">Copier le texte</button>
+          <button class="btn-outline" onclick="editAgain()">Modifier mes reponses</button>
+        </div>
+      </div>
+
+      <div class="synthesis-card">
+        <h2>Votre Brand Journey Framework</h2>
+        <p class="subtitle">Conservez cette synthese. Elle guidera chaque decision de votre strategie de marque.</p>
+        ${reviewsHtml}
+      </div>
+    </div>`;
+}
+
+function printResult() {
+  window.print();
+}
+
+function copyResult() {
+  let text = "BRAND JOURNEY FRAMEWORK\n========================\n\n";
+  const titles = ["RESULTAT DESIRE", "REPUTATION NECESSAIRE", "ACTIONS REQUISES", "APPRENTISSAGES NECESSAIRES"];
+  steps.forEach((s, i) => {
+    text += `${titles[i]}\n`;
+    s.fields.forEach(f => {
+      const val = formData[f.id].trim();
+      if (val) text += `- ${f.label}\n  ${val}\n\n`;
+    });
+    text += "\n";
+  });
+
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = "Copie !";
+    setTimeout(() => { btn.textContent = orig; }, 2000);
+  });
+}
+
+function editAgain() {
+  currentStep = 0;
+  renderStep();
+}
+
+// Init
+renderStep();
+</script>
+</body>
+</html>
